@@ -1,0 +1,18 @@
+[
+  {
+    "arguments": [
+      "/nix/store/67x7pknz0qa2j16x02idf0x98lpcspah-gcc-wrapper-14.3.0/bin/gcc",
+      "-c",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D_XOPEN_SOURCE=700",
+      "-std=c99",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wpedantic",
+      "main.c"
+    ],
+    "directory": "/home/pinkspaces/Projects/information-encoding",
+    "file": "/home/pinkspaces/Projects/information-encoding/main.c"
+  }
+]
