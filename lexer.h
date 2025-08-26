@@ -1,13 +1,13 @@
-<!-- o lili lexer.h.php file -->
-<!-- Written in 2025. See AUTHORS for a list of authors. -->
-<!---->
-<!-- To the extent possible under law, the author(s) have dedicated all copyright -->
-<!-- and related and neighboring rights to this software to the public domain -->
-<!-- worldwide. This software is distributed without any warranty. -->
-<!---->
-<!-- You should have received a copy of the CC0 Public Domain Dedication along -->
-<!-- with this software. If not, see -->
-<!-- <http://creativecommons.org/publicdomain/zero/1.0/>. -->
+// o lili lexer.h.php file
+// Written in 2025. See AUTHORS for a list of authors.
+//
+// To the extent possible under law, the author(s) have dedicated all copyright
+// and related and neighboring rights to this software to the public domain
+// worldwide. This software is distributed without any warranty.
+//
+// You should have received a copy of the CC0 Public Domain Dedication along
+// with this software. If not, see
+// <http://creativecommons.org/publicdomain/zero/1.0/>.
 #ifndef _LEXER_H_
 #define _LEXER_H_
 
@@ -118,48 +118,6 @@ struct tokens *tokenize(const char *str) {
         }
       }
     }
-    // switch (c) {
-    // case ' ':
-    // case '\n':
-    // case '\t':
-    // case '\r':
-    //   if (is_in_string) {
-    //     struct token *tok = token_new(WORD, builder->str);
-    //     tokens_append(toks, tok);
-    //     free(builder);
-    //     builder = string_builder_new(10);
-    //     is_in_string = 0;
-    //   }
-    //   break;
-    // case ',':
-    // case '.':
-    // case ':':
-    // case '!':
-    // case '?': {
-    //   if (is_in_string) {
-    //     struct token *tok = token_new(WORD, builder->str);
-    //     tokens_append(toks, tok);
-    //     free(builder);
-    //     builder = string_builder_new(10);
-    //     is_in_string = 0;
-    //   }
-    //   char *s = malloc(2 * sizeof(char));
-    //   s[0] = c;
-    //   s[1] = 0;
-    //   struct token *tok = token_new(PUNCTUATION, s);
-    //   tokens_append(toks, tok);
-    //   break;
-    // }
-    // default: {
-    //   if (is_in_string == 1) {
-    //     string_builder_append(builder, c);
-    //   } else {
-    //     is_in_string = 1;
-    //     string_builder_append(builder, c);
-    //   }
-    //   break;
-    // }
-    // }
   }
 
   return toks;

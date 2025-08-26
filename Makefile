@@ -12,10 +12,9 @@
 PHPCC ?= php
 CC ?= gcc
 BINFILE ?= o-lili
-PHPHFILES = $(wildcard *.h.php)
-HFILES = $(PHPHFILES:.h.php=.h)
-PHPFILES = $(wildcard *.c.php)
-CFILES = $(PHPFILES:.c.php=.c)
+PHPHFILES = $(wildcard *.php)
+HFILES = $(PHPHFILES:.php=.h)
+CFILES = $(wildcard *.c)
 OBJ = $(CFILES:.c=.o)
 
 CFLAGS = -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -std=c99 -O2 -g -Wall -Wpedantic
@@ -30,10 +29,7 @@ options:
 
 headers: $(HFILES)
 
-%.h: %.h.php
-	$(PHPCC) $< > $@
-
-%.c: %.c.php
+%.h: %.php
 	$(PHPCC) $< > $@
 
 %.o: %.c
@@ -43,8 +39,8 @@ $(BINFILE): $(OBJ)
 	$(CC) -o $@ $(OBJ)
 
 clean:
-	rm -f $(CFILES) $(BINFILE) $(OBJ) $(HFILES)
+	rm -f $(BINFILE) $(OBJ) $(HFILES)
 
 release: $(HFILES) $(BINFILE)
-	rm -f $(CFILES) $(OBJ) $(HFILES)
+	rm -f $(OBJ) $(HFILES)
  
